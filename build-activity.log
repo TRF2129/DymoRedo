@@ -2279,3 +2279,83 @@
 20:16:36 done  Check mechanics: app/mechanics.json has 10 values (10 with a source, 0 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
 20:16:36 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified. 1 question about the original is still open.
 20:16:36 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified. 1 question about the original is still open.
+--- Craft Anything 0.7.0: a run started 2026-12-30 20:16:59 UTC ---
+20:16:59 start core target open
+20:16:59 done  core target open
+20:16:59 stage Getting the builder ready…
+20:16:59 stage Improving the build…
+20:17:00 note  Reading the investigation so far…
+20:17:28 start build command run
+20:17:28 note  Asking permission: Run a build command
+20:17:28 done  build command run: {"command":"git --version && git config --global user.name && git config --global user.email","exit_code":0,"ran_in":"app/","stderr":"","stdout":"git version 2.
+20:17:28 start build command run
+20:17:28 note  Asking permission: Run a build command
+20:17:29 done  build command run: {"command":"gh --version && gh auth status","exit_code":1,"ran_in":"app/","stderr":"github.com\n X Failed to log in to github.com account netarcx (keyring)\n
+20:17:47 start build command run
+20:17:47 note  Asking permission: Run a build command
+20:17:47 done  build command run: {"command":"git -C .. init","exit_code":0,"ran_in":"app/","stderr":"","stdout":"Initialized empty Git repository in C:/Users/Trent Roemen/Documents/Craft Anythi
+20:17:47 start build file write: .gitignore
+20:17:47 done  build file write: .gitignore: {"bytes":210,"note":"This file is outside app/: the app's own files go in app/ (paths like app/package.json).","written":".gitignore"}
+20:17:49 start build command run
+20:17:49 note  Asking permission: Run a build command
+20:17:49 done  build command run: {"command":"git -C .. add -A && git -C .. commit -m \"LabelCanvas: DYMO Connect rebuild (Rust + eframe) with DYMO-only printing\"","exit_code":1,"ran_in":"app/"
+20:17:52 start build command run
+20:17:52 note  Asking permission: Run a build command
+20:17:52 done  build command run: {"command":"git -C .. commit -m 'LabelCanvas: DYMO Connect rebuild with Rust eframe and DYMO-only printing'","exit_code":1,"ran_in":"app/","stderr":"error: path
+20:17:53 start build command run
+20:17:53 note  Asking permission: Run a build command
+20:17:54 done  build command run: {"command":"git -C .. status --short","exit_code":0,"ran_in":"app/","stderr":"","stdout":"A .gitignore\nA app/Cargo.lock\nA app/Cargo.toml\nA app/MECHANICS.
+20:17:54 start build command run
+20:17:54 note  Asking permission: Run a build command
+20:17:54 done  build command run: {"command":"git -C .. log --oneline","exit_code":128,"ran_in":"app/","stderr":"fatal: your current branch 'master' does not have any commits yet\n","stdout":"",
+20:17:55 start build command run
+20:17:55 note  Asking permission: Run a build command
+20:17:55 done  build command run: {"command":"git -C .. commit -F checks/commitmsg.txt","exit_code":128,"ran_in":"app/","stderr":"fatal: could not read log file 'checks/commitmsg.txt': No such f
+20:17:56 start build file write: checks/commitmsg.txt
+20:17:56 done  build file write: checks/commitmsg.txt: {"bytes":74,"note":"This file is outside app/: the app's own files go in app/ (paths like app/package.json).","written":"checks/commitmsg.txt"}
+20:17:57 start build command run
+20:17:57 note  Asking permission: Run a build command
+20:17:58 done  build command run: {"command":"git -C .. commit -F checks/commitmsg.txt","exit_code":0,"ran_in":"app/","stderr":"","stdout":"[master (root-commit) 7c5d8fa] LabelCanvas: DYMO Conne
+20:17:59 start build command run
+20:17:59 note  Asking permission: Run a build command
+20:17:59 done  build command run: {"command":"git -C .. branch -M main","exit_code":0,"ran_in":"app/","stderr":"","stdout":"","succeeded":true}
+20:18:00 start build command run
+20:18:01 note  Asking permission: Run a build command
+20:18:01 done  build command run: {"command":"gh auth status","exit_code":1,"ran_in":"app/","stderr":"github.com\n X Failed to log in to github.com account netarcx (keyring)\n - Active account
+20:18:02 start core person ask
+20:18:02 done  core person ask: {"answered":false,"note":"The person asked you to decide questions yourself in this project. Choose what makes the result closest to what they asked for, then s
+20:18:04 start build command run
+20:18:04 note  Asking permission: Run a build command
+20:18:04 done  build command run: {"command":"gh auth refresh","exit_code":1,"ran_in":"app/","stderr":"--hostname required when not running interactively\n\nUsage: gh auth refresh [flags]\n\nFl
+20:18:06 start build command run
+20:18:06 note  Asking permission: Run a build command
+20:20:06 FAIL  build command run (120 s): the build command took longer than 120 s and was stopped.
+20:20:07 start core person ask
+20:20:07 done  core person ask: {"answered":false,"note":"The person asked you to decide questions yourself in this project. Choose what makes the result closest to what they asked for, then s
+20:20:09 start build command run
+20:20:09 note  Asking permission: Run a build command
+20:20:10 done  build command run: {"command":"gh auth status","exit_code":1,"ran_in":"app/","stderr":"github.com\n X Failed to log in to github.com account netarcx (keyring)\n - Active account
+20:20:11 start build command run
+20:20:11 note  Asking permission: Run a build command
+20:20:11 done  build command run: {"command":"git -C .. remote -v","exit_code":0,"ran_in":"app/","stderr":"","stdout":"","succeeded":true}
+20:20:12 start build command run
+20:20:12 note  Asking permission: Run a build command
+20:20:13 done  build command run: {"command":"gh auth login -h github.com --web","exit_code":1,"ran_in":"app/","stderr":"\nfailed to authenticate via web browser: The request failed to be proces
+20:20:14 start build command run
+20:20:14 note  Asking permission: Run a build command
+20:20:15 done  build command run: {"command":"gh auth status","exit_code":1,"ran_in":"app/","stderr":"github.com\n X Failed to log in to github.com account netarcx (keyring)\n - Active account
+20:20:16 start build command run
+20:20:16 note  Asking permission: Run a build command
+20:30:16 note  One step has been running for 10 min: build command run. Nothing stops it on its own; if it shouldn't take this long, pause or stop the build.
+20:35:16 done  build command run (899 s): {"command":"gh auth login -h github.com --web","exit_code":1,"ran_in":"app/","stderr":"\n! First copy your one-time code: E176-EACA\nOpen this URL to continue i
+20:35:18 start core person ask
+20:35:18 done  core person ask: {"answered":false,"note":"The person asked you to decide questions yourself in this project. Choose what makes the result closest to what they asked for, then s
+20:35:20 start build command run
+20:35:20 note  Asking permission: Run a build command
+20:35:20 done  build command run: {"command":"gh auth status","exit_code":1,"ran_in":"app/","stderr":"github.com\n X Failed to log in to github.com account netarcx (keyring)\n - Active account
+20:35:22 start build command run
+20:35:22 note  Asking permission: Run a build command
+20:39:34 FAIL  build command run (252 s): The operation was cancelled.
+20:39:34 note  Stopped.
+20:39:34 note  The builder's turn ended (3197854 tokens in, 8289 out)
+20:39:34 stage Paused.
