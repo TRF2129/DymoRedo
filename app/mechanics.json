@@ -1,0 +1,1317 @@
+{
+"source":  "DYMO.LabelAPI.dll (DYMO Connect install), embedded label XML",
+    "version":  1,
+    "values":  [
+        { "name": "twips per inch", "group": "units", "value": 1440.0, "unit": "twips/in",
+          "source": "DYMO.CrossPlatform.Common.dll ExtensionMethods::TwipsToInches float overload (token 0x060002ea, rva 38434), IL reads ldc.r4 1440 then div" },
+        { "name": "twips per mm", "group": "units", "value": 56.69291338582677, "unit": "twips/mm",
+          "source": "derived: 1440/25.4; mm = twips/1440*25.4 confirmed by the XML's own mm attributes (30252 Address 5040 twips = 88.9 mm)" },
+        { "name": "Address 30252 width", "group": "presets", "value": 27.89, "unit": "mm",
+          "source": "Labels.xml entry 30252 Address: 1581 twips * 25.4/1440" },
+        { "name": "Address 30252 height", "group": "presets", "value": 88.9, "unit": "mm",
+          "source": "Labels.xml entry 30252 Address: 5040 twips * 25.4/1440 = 3.5 in exactly" },
+        { "name": "corner radius (RoundedRect)", "group": "shapes", "value": 1.6, "unit": "mm",
+          "source": "Labels.xml 30252 Address: radius 90.708661 twips = 1.6 mm (25.4/1440)" },
+        { "name": "printable origin x (Address 30252)", "group": "printable-area", "value": 6.75, "unit": "mm",
+          "source": "Papers.xml LabelWriter400 group: Offset/PaperSize/OffsetX 384.8 twips = 6.75 mm" },
+        { "name": "printable origin y (Address 30252)", "group": "printable-area", "value": 15.0, "unit": "mm",
+          "source": "Papers.xml LabelWriter400 group: Offset/PaperSize/OffsetY 851.15 twips = 15.0 mm" },
+        { "name": "custom paper sizes", "group": "custom",
+          "value": "user-typed width/height in mm, replacing same-name stock (original mechanism: AddCustomPapers + AddNoDuplicate)",
+          "source": "DYMO.LabelAPI.dll PaperInfoFactory::AddCustomPapers (0x06000862) + AddNoDuplicate (0x06000863), decompiled" },
+        { "name": "paper table source", "group": "custom",
+          "value": "embedded Papers.xml parsed at runtime by PaperInfoFactory::LoadPapers",
+          "source": "DYMO.LabelAPI.dll PaperInfoFactory (0x02000066), LoadPapers 0x06000868/69" },
+        { "name": "tape width parsing", "group": "custom",
+          "value": "tape width parsed from the paper name text (e.g. '6mm'); 'special' stocks hard-coded by name (9mm/12mm/6mm D1)",
+          "source": "ContinuousPaperInfo::get_IsSpecial (0x060003dd, rva 64297), decompiled" }
+    ],
+    "source_offsets":  {
+                           "labels_xml":  {
+                                              "start":  1490543,
+                                              "end":  1548089,
+                                              "bytes":  57546
+                                          },
+                           "papers_xml":  {
+                                              "start":  1603004,
+                                              "end":  1655774,
+                                              "bytes":  52770
+                                          }
+                       },
+    "units":  {
+                  "xml_unit":  "twip (1/1440 inch)",
+                  "note":  "mm = twips/1440*25.4. Proved by 30252 Address: 1581x5040 twips = 27.90x88.90 mm (1-1/8 x 3-1/2 in stock as DYMO publishes it). Earlier readings (metric point, then 1/72 inch) were wrong and are corrected here."
+              },
+    "printer_group_for_450":  "LabelWriter400",
+    "label_writer_450_drivers_listed":  true,
+    "die_cut_presets":  [
+                            {
+                                "id":  "Address",
+                                "paper_name":  "30252 Address",
+                                "width_pt":  1581,
+                                "height_pt":  5040,
+                                "width_mm":  27.89,
+                                "height_mm":  88.9,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "AddressHorizontal",
+                                "paper_name":  "AddressHorizontal",
+                                "width_pt":  5040,
+                                "height_pt":  1581,
+                                "width_mm":  88.9,
+                                "height_mm":  27.89,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Address2up",
+                                "paper_name":  "30253 Address (2 up)",
+                                "width_pt":  3328,
+                                "height_pt":  5040,
+                                "width_mm":  58.7,
+                                "height_mm":  88.9,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LargeAddress",
+                                "paper_name":  "30321 Large Address",
+                                "width_pt":  2025,
+                                "height_pt":  5020,
+                                "width_mm":  35.72,
+                                "height_mm":  88.55,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LargeAddressHorizontal",
+                                "paper_name":  "LargeAddressHorizontal",
+                                "width_pt":  5020,
+                                "height_pt":  2025,
+                                "width_mm":  88.55,
+                                "height_mm":  35.72,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "ReturnAddress",
+                                "paper_name":  "30330 Return Address",
+                                "width_pt":  1080,
+                                "height_pt":  2880,
+                                "width_mm":  19.05,
+                                "height_mm":  50.8,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "ReturnAddressInt",
+                                "paper_name":  "11352 Return Address Int",
+                                "width_pt":  1440,
+                                "height_pt":  3060,
+                                "width_mm":  25.4,
+                                "height_mm":  53.97,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Shipping",
+                                "paper_name":  "30323 Shipping",
+                                "width_pt":  3060,
+                                "height_pt":  5715,
+                                "width_mm":  53.97,
+                                "height_mm":  100.81,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "ShippingHorizontal",
+                                "paper_name":  "ShippingHorizontal",
+                                "width_pt":  5715,
+                                "height_pt":  3060,
+                                "width_mm":  100.81,
+                                "height_mm":  53.97,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LargeShipping",
+                                "paper_name":  "30256 Shipping",
+                                "width_pt":  3331,
+                                "height_pt":  5715,
+                                "width_mm":  58.76,
+                                "height_mm":  100.81,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LargeShippingHorizontal",
+                                "paper_name":  "LargeShippingHorizontal",
+                                "width_pt":  5760,
+                                "height_pt":  3331,
+                                "width_mm":  101.6,
+                                "height_mm":  58.76,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Shipping4x6",
+                                "paper_name":  "1744907 4 in x 6 in",
+                                "width_pt":  5918.4,
+                                "height_pt":  9038.4,
+                                "width_mm":  104.39,
+                                "height_mm":  159.43,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "FileFolder2up",
+                                "paper_name":  "30277 File Folder (2 up)",
+                                "width_pt":  1612,
+                                "height_pt":  4950,
+                                "width_mm":  28.43,
+                                "height_mm":  87.31,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "FileFolder",
+                                "paper_name":  "30327 File Folder - offset",
+                                "width_pt":  806,
+                                "height_pt":  4950,
+                                "width_mm":  14.22,
+                                "height_mm":  87.31,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "SmallLeverArch",
+                                "paper_name":  "99018 Small Lever Arch",
+                                "width_pt":  2160,
+                                "height_pt":  10771,
+                                "width_mm":  38.1,
+                                "height_mm":  189.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "SuspensionFile99017",
+                                "paper_name":  "99017 Suspension File",
+                                "width_pt":  720,
+                                "height_pt":  2880,
+                                "width_mm":  12.7,
+                                "height_mm":  50.8,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HangingFileInsert",
+                                "paper_name":  "30376 Hanging File Insert",
+                                "width_pt":  1584,
+                                "height_pt":  2880,
+                                "width_mm":  27.94,
+                                "height_mm":  50.8,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DYMOFile",
+                                "paper_name":  "30345 3/4 in x 2-1/2 in",
+                                "width_pt":  1080,
+                                "height_pt":  3600,
+                                "width_mm":  19.05,
+                                "height_mm":  63.5,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "NameBadgeCard",
+                                "paper_name":  "30856 Badge Card Label - offset",
+                                "width_pt":  3509,
+                                "height_pt":  6000,
+                                "width_mm":  61.89,
+                                "height_mm":  105.83,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "NameBadge",
+                                "paper_name":  "30256 Shipping",
+                                "width_pt":  3331,
+                                "height_pt":  5760,
+                                "width_mm":  58.76,
+                                "height_mm":  101.6,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "NameBadgeTag",
+                                "paper_name":  "30365 Name Badge Card - offset",
+                                "width_pt":  3240,
+                                "height_pt":  5040,
+                                "width_mm":  57.15,
+                                "height_mm":  88.9,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "WhiteNameBadge11356",
+                                "paper_name":  "11356 White Name Badge - virtual",
+                                "width_pt":  2340,
+                                "height_pt":  5040,
+                                "width_mm":  41.28,
+                                "height_mm":  88.9,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Storage",
+                                "paper_name":  "30258 Diskette",
+                                "width_pt":  3060,
+                                "height_pt":  3960,
+                                "width_mm":  53.97,
+                                "height_mm":  69.85,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "NameBadge99015",
+                                "paper_name":  "99015 Diskette",
+                                "width_pt":  3060,
+                                "height_pt":  3960,
+                                "width_mm":  53.97,
+                                "height_mm":  69.85,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Binder",
+                                "paper_name":  "30325 Video Spine",
+                                "width_pt":  1080,
+                                "height_pt":  8460,
+                                "width_mm":  19.05,
+                                "height_mm":  149.22,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "VideoSpine99016",
+                                "paper_name":  "99016 Video Spine - offset",
+                                "width_pt":  1080,
+                                "height_pt":  8371.2,
+                                "width_mm":  19.05,
+                                "height_mm":  147.66,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Prescription",
+                                "paper_name":  "30326 Video Top",
+                                "width_pt":  2611,
+                                "height_pt":  4411,
+                                "width_mm":  46.06,
+                                "height_mm":  77.81,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "VideoTop99016",
+                                "paper_name":  "99016 Video Top - offset",
+                                "width_pt":  2611,
+                                "height_pt":  4411,
+                                "width_mm":  46.06,
+                                "height_mm":  77.81,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Small30332",
+                                "paper_name":  "30332 1 in x 1 in",
+                                "width_pt":  1440,
+                                "height_pt":  1440,
+                                "width_mm":  25.4,
+                                "height_mm":  25.4,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Small30333",
+                                "paper_name":  "30333 1/2 in x 1 in (2 up)",
+                                "width_pt":  1440,
+                                "height_pt":  1440,
+                                "width_mm":  25.4,
+                                "height_mm":  25.4,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Small30334",
+                                "paper_name":  "30334 2-1/4 in x 1-1/4 in",
+                                "width_pt":  3240,
+                                "height_pt":  1800,
+                                "width_mm":  57.15,
+                                "height_mm":  31.75,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Small30335",
+                                "paper_name":  "30335 Small (4 up) - offset",
+                                "width_pt":  1440,
+                                "height_pt":  1709,
+                                "width_mm":  25.4,
+                                "height_mm":  30.14,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Small30336",
+                                "paper_name":  "30336 1 in x 2-1/8 in",
+                                "width_pt":  1440,
+                                "height_pt":  3060,
+                                "width_mm":  25.4,
+                                "height_mm":  53.97,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Small30345",
+                                "paper_name":  "30345 3/4 in x 2-1/2 in",
+                                "width_pt":  1080,
+                                "height_pt":  3600,
+                                "width_mm":  19.05,
+                                "height_mm":  63.5,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Small30346",
+                                "paper_name":  "30346 1/2 in x 1-7/8 in",
+                                "width_pt":  720,
+                                "height_pt":  2700,
+                                "width_mm":  12.7,
+                                "height_mm":  47.62,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Small30347",
+                                "paper_name":  "30347 1 in x 1-1/2 in",
+                                "width_pt":  1440,
+                                "height_pt":  2160,
+                                "width_mm":  25.4,
+                                "height_mm":  38.1,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "MultiPurpose11355",
+                                "paper_name":  "11355 Multi-Purpose",
+                                "width_pt":  1080,
+                                "height_pt":  2880,
+                                "width_mm":  19.05,
+                                "height_mm":  50.8,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "ZipDisk",
+                                "paper_name":  "30370 Zip Disk",
+                                "width_pt":  2880,
+                                "height_pt":  3375,
+                                "width_mm":  50.8,
+                                "height_mm":  59.53,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "CDRing",
+                                "paper_name":  "30854 CD Label - offset",
+                                "width_pt":  3240,
+                                "height_pt":  3240,
+                                "width_mm":  57.15,
+                                "height_mm":  57.15,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LargeLeverArch99019",
+                                "paper_name":  "99019 Large Lever Arch",
+                                "width_pt":  3329,
+                                "height_pt":  10771,
+                                "width_mm":  58.72,
+                                "height_mm":  189.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LargeLeverArch",
+                                "paper_name":  "99019 Large Lever Arch",
+                                "width_pt":  3329,
+                                "height_pt":  10771,
+                                "width_mm":  58.72,
+                                "height_mm":  189.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Video8mm30339",
+                                "paper_name":  "30339 8mm Video (2 up)",
+                                "width_pt":  1080,
+                                "height_pt":  4049,
+                                "width_mm":  19.05,
+                                "height_mm":  71.42,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "AudioCassette30337",
+                                "paper_name":  "30337 Audio Cassette",
+                                "width_pt":  2340,
+                                "height_pt":  5040,
+                                "width_mm":  41.28,
+                                "height_mm":  88.9,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Jewelry30299",
+                                "paper_name":  "30299 Jewelry Label - offset",
+                                "width_pt":  3060,
+                                "height_pt":  1260,
+                                "width_mm":  53.97,
+                                "height_mm":  22.22,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "CDRing30886",
+                                "paper_name":  "30886 CD Label - offset",
+                                "width_pt":  2225,
+                                "height_pt":  2521,
+                                "width_mm":  39.25,
+                                "height_mm":  44.47,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "Adult-WristBand-1x11",
+                                "paper_name":  "Adult WristBand-1x11",
+                                "width_pt":  1440,
+                                "height_pt":  15840,
+                                "width_mm":  25.4,
+                                "height_mm":  279.4,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut9x25mm",
+                                "paper_name":  "1868669 Pre-Sized 9x25mm",
+                                "width_pt":  510,
+                                "height_pt":  1417,
+                                "width_mm":  9,
+                                "height_mm":  24.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut12x12mm",
+                                "paper_name":  "1868665 Pre-Sized 12x12mm",
+                                "width_pt":  680,
+                                "height_pt":  680,
+                                "width_mm":  11.99,
+                                "height_mm":  11.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut12x19mm",
+                                "paper_name":  "1868670 Pre-Sized 12x19mm",
+                                "width_pt":  680,
+                                "height_pt":  1077,
+                                "width_mm":  11.99,
+                                "height_mm":  19,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut12x25mm",
+                                "paper_name":  "1868666 Pre-Sized 12x25mm",
+                                "width_pt":  680,
+                                "height_pt":  1417,
+                                "width_mm":  11.99,
+                                "height_mm":  24.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut12x38_1mm",
+                                "paper_name":  "1868667 Pre-Sized 12x38.1mm",
+                                "width_pt":  680,
+                                "height_pt":  2160,
+                                "width_mm":  11.99,
+                                "height_mm":  38.1,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut19x25mm",
+                                "paper_name":  "1868701 Pre-Sized 19x25mm",
+                                "width_pt":  1077,
+                                "height_pt":  1417,
+                                "width_mm":  19,
+                                "height_mm":  24.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut25x25mm",
+                                "paper_name":  "1868668 Pre-Sized 25x25mm",
+                                "width_pt":  1417,
+                                "height_pt":  1417,
+                                "width_mm":  24.99,
+                                "height_mm":  24.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut25x50_8mm",
+                                "paper_name":  "1868702 Pre-Sized 25x50.8mm",
+                                "width_pt":  1417,
+                                "height_pt":  2880,
+                                "width_mm":  24.99,
+                                "height_mm":  50.8,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "DieCut50_8x76_2mm",
+                                "paper_name":  "1868703 Pre-Sized 50.8x76.2mm",
+                                "width_pt":  2880,
+                                "height_pt":  4320,
+                                "width_mm":  50.8,
+                                "height_mm":  76.2,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "RTKWarning",
+                                "paper_name":  "Pre-Sized RTK without Header",
+                                "width_pt":  2880,
+                                "height_pt":  5760,
+                                "width_mm":  50.8,
+                                "height_mm":  101.6,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "RTKCaution",
+                                "paper_name":  "Pre-Sized RTK without Header",
+                                "width_pt":  2880,
+                                "height_pt":  5760,
+                                "width_mm":  50.8,
+                                "height_mm":  101.6,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "RTKNotice",
+                                "paper_name":  "Pre-Sized RTK with Header",
+                                "width_pt":  2880,
+                                "height_pt":  5760,
+                                "width_mm":  50.8,
+                                "height_mm":  101.6,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "RTKDanger",
+                                "paper_name":  "Pre-Sized RTK with Header",
+                                "width_pt":  2880,
+                                "height_pt":  5760,
+                                "width_mm":  50.8,
+                                "height_mm":  101.6,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HST6x34_1mm",
+                                "paper_name":  "1868717 HST 6x34.1mm",
+                                "width_pt":  1933,
+                                "height_pt":  317,
+                                "width_mm":  34.1,
+                                "height_mm":  5.59,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HST12x34_1mm",
+                                "paper_name":  "1868718 HST 12x34.1mm",
+                                "width_pt":  1933,
+                                "height_pt":  658,
+                                "width_mm":  34.1,
+                                "height_mm":  11.61,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HST24x34_1mm",
+                                "paper_name":  "1868719 HST 24x34.1mm",
+                                "width_pt":  1933,
+                                "height_pt":  1338,
+                                "width_mm":  34.1,
+                                "height_mm":  23.6,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HST53_8x34_1mm",
+                                "paper_name":  "1868720 HST 53.8x34.1mm",
+                                "width_pt":  1933,
+                                "height_pt":  2976,
+                                "width_mm":  34.1,
+                                "height_mm":  52.49,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HST6x46_8mm",
+                                "paper_name":  "1868731 HST 6x46.8mm",
+                                "width_pt":  2653,
+                                "height_pt":  317,
+                                "width_mm":  46.8,
+                                "height_mm":  5.59,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HST12x46_8mm",
+                                "paper_name":  "1868732 HST 12x46.8mm",
+                                "width_pt":  2653,
+                                "height_pt":  658,
+                                "width_mm":  46.8,
+                                "height_mm":  11.61,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HST24x46_8mm",
+                                "paper_name":  "1868733 HST 24x46.8mm",
+                                "width_pt":  2653,
+                                "height_pt":  1338,
+                                "width_mm":  46.8,
+                                "height_mm":  23.6,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "HST53_8x46_8mm",
+                                "paper_name":  "1868734 HST 53.8x46.8mm",
+                                "width_pt":  2653,
+                                "height_pt":  2976,
+                                "width_mm":  46.8,
+                                "height_mm":  52.49,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_25X89mm",
+                                "paper_name":  "1933081 LW DURABLE 25x89mm",
+                                "width_pt":  1440,
+                                "height_pt":  5040,
+                                "width_mm":  25.4,
+                                "height_mm":  88.9,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_25X54mm",
+                                "paper_name":  "1933082 LW DURABLE 25x54mm",
+                                "width_pt":  1440,
+                                "height_pt":  3062.4,
+                                "width_mm":  25.4,
+                                "height_mm":  54.02,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_25X25mm",
+                                "paper_name":  "1933083 LW DURABLE 25x25mm",
+                                "width_pt":  1440,
+                                "height_pt":  1440,
+                                "width_mm":  25.4,
+                                "height_mm":  25.4,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_57X32mm",
+                                "paper_name":  "1933084 LW DURABLE 57x32mm",
+                                "width_pt":  3240,
+                                "height_pt":  1800,
+                                "width_mm":  57.15,
+                                "height_mm":  31.75,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_19X64mm",
+                                "paper_name":  "1933085 LW DURABLE 19x64mm",
+                                "width_pt":  1080,
+                                "height_pt":  3600,
+                                "width_mm":  19.05,
+                                "height_mm":  63.5,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_104X159mm",
+                                "paper_name":  "1933086 LW DURABLE 104x159mm",
+                                "width_pt":  5918.4,
+                                "height_pt":  9038.4,
+                                "width_mm":  104.39,
+                                "height_mm":  159.43,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_59X190mm",
+                                "paper_name":  "1933087 LW DURABLE 59x190mm",
+                                "width_pt":  3331.2,
+                                "height_pt":  10771.2,
+                                "width_mm":  58.76,
+                                "height_mm":  189.99,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_59X102mm",
+                                "paper_name":  "1933088 LW DURABLE 59x102mm",
+                                "width_pt":  3331.2,
+                                "height_pt":  5760,
+                                "width_mm":  58.76,
+                                "height_mm":  101.6,
+                                "shape":  "die-cut"
+                            },
+                            {
+                                "id":  "LW_DURABLE_51X60mm",
+                                "paper_name":  "1933089 LW DURABLE 51x60mm",
+                                "width_pt":  2880,
+                                "height_pt":  3374.4,
+                                "width_mm":  50.8,
+                                "height_mm":  59.52,
+                                "shape":  "die-cut"
+                            }
+                        ],
+    "continuous_presets":  [
+                               {
+                                   "id":  "Tape6mm",
+                                   "paper_name":  "6mm",
+                                   "width_mm":  6,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "Tape9mm",
+                                   "paper_name":  "9mm",
+                                   "width_mm":  9,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "Tape12mm",
+                                   "paper_name":  "12mm",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "Tape19mm",
+                                   "paper_name":  "19mm",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "Tape24mm",
+                                   "paper_name":  "24mm",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "PolyBlkOnClr6mm",
+                                   "paper_name":  "6mm DZ Label",
+                                   "width_mm":  6,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "PolyBlkOnClr9mm",
+                                   "paper_name":  "9mm DZ Label",
+                                   "width_mm":  9,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "PolyBlkOnClr12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "PolyBlkOnWht6mm",
+                                   "paper_name":  "6mm DZ Label",
+                                   "width_mm":  6,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "PolyBlkOnWht9mm",
+                                   "paper_name":  "9mm DZ Label",
+                                   "width_mm":  9,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "PolyBlkOnWht12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnClr12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnClr19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnClr24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnClr41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnClr53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnWht12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnWht19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnWht24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnWht41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnWht53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlk12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlk19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlk24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlk41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlk53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnGry12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnGry19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnGry24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnGry41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnGry53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnOrg12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnOrg19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnOrg24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnOrg41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnOrg53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnYlw12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnYlw19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnYlw24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnYlw41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylBlkOnYlw53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnWht12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnWht19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnWht24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnWht41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnWht53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnRed12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnRed19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnRed24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnRed41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnRed53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlu12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlu19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlu24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlu41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBlu53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBrn12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBrn19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBrn24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBrn41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnBrn53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnGrn12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnGrn19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnGrn24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnGrn41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnGrn53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnPrp12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnPrp19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnPrp24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnPrp41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylWhtOnPrp53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnClr12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnClr19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnClr24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnClr41_1mm",
+                                   "paper_name":  "41.1mm DZ Label",
+                                   "width_mm":  41.1,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "VinylRedOnClr53_8mm",
+                                   "paper_name":  "53.8mm DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "FlexNylonBlkOnWht12mm",
+                                   "paper_name":  "12mm DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "FlexNylonBlkOnWht19mm",
+                                   "paper_name":  "19mm DZ Label",
+                                   "width_mm":  19,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "FlexNylonBlkOnWht24mm",
+                                   "paper_name":  "24mm DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "HSTBlkOnWht6mm",
+                                   "paper_name":  "6mm HST DZ Label",
+                                   "width_mm":  6,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "HSTBlkOnWht12mm",
+                                   "paper_name":  "12mm HST DZ Label",
+                                   "width_mm":  12,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "HSTBlkOnWht24mm",
+                                   "paper_name":  "24mm HST DZ Label",
+                                   "width_mm":  24,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               },
+                               {
+                                   "id":  "HSTBlkOnWht53_8mm",
+                                   "paper_name":  "53.8mm HST DZ Label",
+                                   "width_mm":  53.8,
+                                   "length_mm":  null,
+                                   "shape":  "continuous"
+                               }
+                           ],
+    "custom_sizes":  "supported (any width/height the user types, mm)"
+}

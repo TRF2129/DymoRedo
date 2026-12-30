@@ -1,0 +1,13 @@
+# Build output and generated images
+app/target/
+*.png
+
+# User-saved label documents
+*.label.json
+
+# Craft Anything's own records — keep out of the repo
+craft.json
+feed.json
+inbox/
+investigation.cany/
+checks/
